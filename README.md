@@ -8,8 +8,11 @@ questions again.
 
 > **Public by the owner's choice.** The seed data in
 > `server/src/seed-data.ts` contains his resume details (name, address, phone,
-> email, job history). His live answers, e-signature, and assistant API key
-> live only in the app database — none of that is in this repo.
+> email, job history). His live answers are also published here as exports —
+> `card.md`, `answer-bank.json`, `applications.json` (see Agent data below) —
+> so any agent cloning this repo can work from them. His e-signature and
+> assistant API key still live only in the app database and are never in this
+> repo.
 
 ## What it does
 
@@ -87,3 +90,24 @@ and stored in the app database; never commit one.
 - `drizzle/` — SQL migrations
 - `DATA-PLAN.md` — data provenance, tested sources, agent-access contract
 - `AGENTS.md` — notes for working in this artifact directory
+- `card.md`, `answer-bank.json`, `applications.json` — live data exports for agents (see Agent data below)
+
+## Agent data (live exports, owner's choice)
+
+These files are exports from the running app — they are what an agent reads
+first. They contain his public personal information (name, address, phone,
+email) and all stored questionnaire answers, published by his choice. The
+e-signature and assistant API key are never exported.
+
+- `card.md` — the Resume Card (`resume-card/0.1`, v30 at last export):
+  versioned, hash-chained, with acting layer + appendix + changelog. The card
+  itself never holds contact values (they read "on file"); the contact values
+  live in `answer-bank.json`.
+- `answer-bank.json` — the agent-tier answer bank export: the answer rule, all
+  41 stored answers (basics + Traitify practice), resume sections, full resume
+  text, application facts.
+- `applications.json` — the application tracker export (empty at last export —
+  no applications tracked in the app yet).
+
+Freshness note: these are snapshots. The live app's database is the source of
+truth; re-export after he stores new answers.
