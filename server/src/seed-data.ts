@@ -843,6 +843,7 @@ export const SEED_QUESTIONS: SeedQuestion[] = [
 ];
 
 // Factual pre-answers he locked on 2026-11-29. Keyed by question slug.
+// Stored answers only — no e-signature, no assistant API key.
 export const SEED_ANSWERS: Record<string, string> = {
   "basics-full-name": "Justin Albino",
   "basics-email": "swibe.techgnosis@gmail.com",
@@ -859,6 +860,35 @@ export const SEED_ANSWERS: Record<string, string> = {
     "Answer No — unless the employer is in my job history: Applebee's, Subway, Hardee's, Hooters, Twin Peaks, Cheddar's Scratch Kitchen, or self-employed / Independent Developer. For those, answer Yes.",
   "basics-framing":
     "Restaurant & hospitality: specialist — 27 years in kitchens since age 15. AI / support roles: entry level, self-taught since 2024. Never use the word “expert.” Portfolio lists only job-relevant repos (about 169 public repos total), HelixMain ecosystem first.",
+  // Traitify Me / Not Me — his stored answers, all "me", in question order.
+  "traitify-1": "me",
+  "traitify-2": "me",
+  "traitify-3": "me",
+  "traitify-4": "me",
+  "traitify-5": "me",
+  "traitify-6": "me",
+  "traitify-7": "me",
+  "traitify-8": "me",
+  "traitify-9": "me",
+  "traitify-10": "me",
+  "traitify-11": "me",
+  "traitify-12": "me",
+  "traitify-13": "me",
+  "traitify-14": "me",
+  "traitify-15": "me",
+  "traitify-16": "me",
+  "traitify-17": "me",
+  "traitify-18": "me",
+  "traitify-19": "me",
+  "traitify-20": "me",
+  "traitify-21": "me",
+  "traitify-22": "me",
+  "traitify-23": "me",
+  "traitify-24": "me",
+  "traitify-25": "me",
+  "traitify-26": "me",
+  "traitify-27": "me",
+  "traitify-28": "me",
 };
 
 // Project Library seed: a representative slice of resumejob/free-project-course
