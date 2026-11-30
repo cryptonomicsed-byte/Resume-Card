@@ -1,0 +1,10 @@
+# Cloudflare Workers config for the Resume Card MCP server.
+# Deploy: `npx wrangler login` once, then `npx wrangler deploy` from the
+# repo root. That publishes the Worker at
+# https://resume-card-mcp.<your-subdomain>.workers.dev — the MCP endpoint
+# is POST /mcp on that host. No account id, no secrets, no custom domain
+# in this file. Free tier is enough: the Worker only fetches four small
+# public files from raw.githubusercontent.com per minute at most.
+name = "resume-card-mcp"
+main = "mcp/worker.js"
+compatibility_date = "2026-11-30"

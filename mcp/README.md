@@ -79,6 +79,32 @@ curl -s -X POST http://localhost:3000/mcp \
 Point an MCP client at the hosted URL, e.g. `https://<your-host>/mcp`
 (MCP remote server / Streamable HTTP transport).
 
+### Cloudflare Workers
+
+`worker.js` is the same server as a Cloudflare Worker, so it can live at
+a free public URL with no box to maintain. It is a plain fetch handler
+(standard web APIs only — no `node:fs`, no `node:http`) and it fetches
+the four data files live from the public repo
+(`raw.githubusercontent.com/cryptonomicsed-byte/Resume-Card/main`),
+cached in memory for 60 seconds. That means **a push to the repo updates
+the hosted endpoint within about a minute — no redeploy needed** when
+answers change. Only code changes need a deploy.
+
+```bash
+npx wrangler login     # once — opens Cloudflare in your browser
+npx wrangler deploy    # from the repo root; uses wrangler.toml
+```
+
+That publishes the Worker at
+`https://resume-card-mcp.<your-subdomain>.workers.dev`, and the MCP
+endpoint is `POST /mcp` on that host — the link you send an agent. The
+free tier is enough (the Worker only fetches four small public files,
+at most once a minute). `wrangler.toml` at the repo root holds the
+Worker name and entrypoint; it contains no account id, secrets, or
+custom domain. To point the Worker at different data (e.g. a fork),
+set the `DATA_BASE_URL` variable in the Worker settings to another
+raw.githubusercontent base URL.
+
 ### Deploying
 
 Any host that can run Node works: a VPS, a spare box, a container, or a
