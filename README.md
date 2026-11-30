@@ -53,6 +53,28 @@ personality (Traitify / Predictive Index) or aptitude items for him. It
 presents the question; he answers by tapping or speaking, and his exact words
 are what get stored.
 
+## Agent access: skill, MCP server, UTCP manual
+
+Three ways for another agent to use this card — all three carry the same
+`get_skill` bootstrap: call it first and it returns the full skill plus
+install instructions, so the agent creates a persistent skill for itself.
+
+- **Skill** — `skill/SKILL.md`. The working instructions: the answer rule,
+  the personality/aptitude hard line, the contact gate, and the three access
+  paths. Copy it wherever your host loads skills.
+- **MCP server** — `mcp/server.mjs`. Stdio, zero dependencies (Node 18+).
+  Configure your client with command `node`, args
+  [`<clone>/mcp/server.mjs`]. Tools: `get_card`, `get_answer_bank`,
+  `search_answers`, `get_resume`, `get_complete_application`, `get_skill`.
+- **UTCP manual** — `utcp.json` (UTCP v1.0). Same six tools over a CLI
+  provider (`node tools/resume-card.mjs <tool>`). Set the `repo_root`
+  variable to your clone path, point a UTCP client at the manual, and call
+  `get_skill` first.
+
+All three read the repo data files (`card.md`, `answer-bank.json`,
+`applications.json`) at runtime. Those files are snapshots — the live app
+database is the source of truth; re-export after new answers are stored.
+
 ## Server actions
 
 `getBank`, `getCard`, `saveAnswer`, `assistantChat`, `seedContent`,
