@@ -17,12 +17,14 @@ type Bank = ApiResponse<typeof api, "getBank">;
 type Question = Bank["questions"][number];
 type Profile = NonNullable<Bank["profile"]>;
 type ResumeSection = Bank["resumeSections"][number];
+type ProfileLink = Bank["profileLinks"][number];
 
 type Tab =
   | "assistant"
   | "quiz"
   | "answers"
   | "resume"
+  | "links"
   | "card"
   | "tracker"
   | "interview"
@@ -223,6 +225,7 @@ export function App() {
             ["quiz", "Quiz"],
             ["answers", "Answers"],
             ["resume", "Resume"],
+            ["links", "Links"],
             ["card", "Card"],
             ["tracker", "Tracker"],
             ["interview", "Interview"],
@@ -301,6 +304,7 @@ export function App() {
               />
             )}
             {tab === "resume" && <ResumeTab bank={bank.data} onError={setNotice} />}
+            {tab === "links" && <LinksTab bank={bank.data} onError={setNotice} />}
             {tab === "card" && <CardTab onError={setNotice} />}
             {tab === "tracker" && <TrackerTab bank={bank.data} onError={setNotice} />}
             {tab === "interview" && <InterviewTab onError={setNotice} />}
@@ -3668,6 +3672,349 @@ function InterviewTab({ onError }: { onError: (m: string) => void }) {
           </ul>
         </section>
       ))}
+    </div>
+  );
+}
+
+/* ---------------- Links ---------------- */
+
+function LinkForm({
+  initial,
+  prefillLabel = "",
+  onDone,
+  onError,
+}: {
+  initial: ProfileLink | null;
+  prefillLabel?: string;
+  onDone: () => void;
+  onError: (m: string) => void;
+}) {
+  const queryClient = useQueryClient();
+  const [form, setForm] = useState({
+    label: initial?.label ?? prefillLabel,
+    url: initial?.url ?? "",
+    category: initial?.category ?? "",
+    note: initial?.note ?? "",
+  });
+  const [formError, setFormError] = useState<string | null>(null);
+  const save = useMutation({
+    mutationFn: async () =>
+      initial
+        ? await api.updateProfileLink({ id: initial.id, ...form })
+        : await api.addProfileLink(form),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["bank"] });
+      onDone();
+    },
+    onError: (e) => onError(e.message),
+  });
+  const field = (key: "label" | "url" | "category" | "note", label: string) => (
+    <div>
+      <label htmlFor={`lf-${key}`} className={labelCls}>{label}</label>
+      <input
+        id={`lf-${key}`}
+        {...(initial ? FIELDS.updateProfileLink[key] : FIELDS.addProfileLink[key])}
+        className={`${inputCls} mt-1`}
+        value={form[key]}
+        onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+      />
+    </div>
+  );
+  return (
+    <form
+      className="rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!form.label.trim()) {
+          setFormError("Give the link a label first — that's what shows in the list.");
+          return;
+        }
+        if (!form.url.trim()) {
+          setFormError("Paste the link's URL first.");
+          return;
+        }
+        setFormError(null);
+        save.mutate();
+      }}
+    >
+      <h3 className="font-semibold">{initial ? "Edit link" : "Add a link"}</h3>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {field("label", "Label (e.g. LinkedIn)")}
+        {field("category", "Category (e.g. Social, Portfolio, Professional)")}
+        <div className="sm:col-span-2">{field("url", "URL")}</div>
+        <div className="sm:col-span-2">{field("note", "Note (optional)")}</div>
+      </div>
+      {formError && <p className="mt-2 text-sm text-red-600">{formError}</p>}
+      <div className="mt-3 flex gap-2">
+        <button type="submit" disabled={save.isPending} className="rounded-[var(--radius)] bg-[var(--accent)] px-4 py-2 font-semibold text-white disabled:opacity-50">
+          {save.isPending ? "Saving…" : "Save link"}
+        </button>
+        <button type="button" onClick={onDone} className="rounded border border-[var(--border)] px-4 py-2">
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
+// Blank profile slots: standard places a profile link usually lives. They
+// render EMPTY until Justin fills one in himself — no handle or URL is ever
+// pre-filled. A slot counts as filled when a stored link carries its label
+// or points at one of its domains; once filled it shows as a normal link.
+const LINK_SLOTS: { label: string; domains: string[] }[] = [
+  { label: "TikTok", domains: ["tiktok.com"] },
+  { label: "YouTube", domains: ["youtube.com", "youtu.be"] },
+  { label: "X", domains: ["x.com", "twitter.com"] },
+  { label: "Facebook", domains: ["facebook.com", "fb.com"] },
+  { label: "Threads", domains: ["threads.net", "threads.com"] },
+  { label: "Bluesky", domains: ["bsky.app", "bsky.social"] },
+  { label: "Snapchat", domains: ["snapchat.com"] },
+  { label: "Pinterest", domains: ["pinterest.com"] },
+  { label: "Reddit", domains: ["reddit.com"] },
+  { label: "Discord", domains: ["discord.com", "discord.gg"] },
+  { label: "Telegram", domains: ["t.me", "telegram.me", "telegram.org"] },
+  { label: "Mastodon", domains: ["mastodon.social", "mastodon.online"] },
+  { label: "Tumblr", domains: ["tumblr.com"] },
+  { label: "Twitch", domains: ["twitch.tv"] },
+  { label: "Kick", domains: ["kick.com"] },
+  { label: "Rumble", domains: ["rumble.com"] },
+  { label: "Vimeo", domains: ["vimeo.com"] },
+  { label: "Dailymotion", domains: ["dailymotion.com"] },
+  { label: "Patreon", domains: ["patreon.com"] },
+  { label: "Ko-fi", domains: ["ko-fi.com"] },
+  { label: "Substack", domains: ["substack.com"] },
+  { label: "Medium", domains: ["medium.com"] },
+  { label: "Buy Me a Coffee", domains: ["buymeacoffee.com"] },
+  { label: "GitLab", domains: ["gitlab.com"] },
+  { label: "Stack Overflow", domains: ["stackoverflow.com"] },
+  { label: "Dev.to", domains: ["dev.to"] },
+  { label: "Hugging Face", domains: ["huggingface.co"] },
+  { label: "Kaggle", domains: ["kaggle.com"] },
+  { label: "Wellfound", domains: ["wellfound.com"] },
+  { label: "Product Hunt", domains: ["producthunt.com"] },
+  { label: "Behance", domains: ["behance.net"] },
+  { label: "CodePen", domains: ["codepen.io"] },
+  { label: "Google Business Profile", domains: ["business.google.com"] },
+  { label: "Yelp", domains: ["yelp.com"] },
+  { label: "Trustpilot", domains: ["trustpilot.com"] },
+  { label: "Linktree", domains: ["linktr.ee"] },
+  { label: "Personal website", domains: [] },
+  { label: "Nostr", domains: ["nostr.com", "nostr.band", "primal.net"] },
+  { label: "Bitbucket", domains: ["bitbucket.org"] },
+  { label: "Codeberg", domains: ["codeberg.org"] },
+  { label: "LeetCode", domains: ["leetcode.com"] },
+  { label: "HackerRank", domains: ["hackerrank.com"] },
+  { label: "Exercism", domains: ["exercism.org"] },
+  { label: "Replit", domains: ["replit.com"] },
+  { label: "CodeSandbox", domains: ["codesandbox.io"] },
+  { label: "npm", domains: ["npmjs.com"] },
+  { label: "Docker Hub", domains: ["hub.docker.com", "docker.com"] },
+  { label: "Hashnode", domains: ["hashnode.com"] },
+  { label: "HackerNoon", domains: ["hackernoon.com"] },
+  { label: "freeCodeCamp", domains: ["freecodecamp.org"] },
+  { label: "Crunchbase", domains: ["crunchbase.com"] },
+  { label: "Upwork", domains: ["upwork.com"] },
+  { label: "Fiverr", domains: ["fiverr.com"] },
+  { label: "Toptal", domains: ["toptal.com"] },
+  { label: "Contra", domains: ["contra.com"] },
+  { label: "Dice", domains: ["dice.com"] },
+  { label: "Credly", domains: ["credly.com"] },
+  { label: "Clutch", domains: ["clutch.co"] },
+  { label: "Indie Hackers", domains: ["indiehackers.com"] },
+  { label: "Alignable", domains: ["alignable.com"] },
+  { label: "G2", domains: ["g2.com"] },
+  { label: "Capterra", domains: ["capterra.com"] },
+  { label: "Nextdoor Business", domains: ["nextdoor.com", "business.nextdoor.com"] },
+  { label: "Thumbtack", domains: ["thumbtack.com"] },
+  { label: "Bark.com", domains: ["bark.com"] },
+  { label: "Carrd", domains: ["carrd.co"] },
+  { label: "Beacons", domains: ["beacons.ai"] },
+  { label: "Lnk.Bio", domains: ["lnk.bio"] },
+  { label: "Campsite", domains: ["campsite.bio"] },
+  { label: "Solo.to", domains: ["solo.to"] },
+  { label: "AllMyLinks", domains: ["allmylinks.com"] },
+  { label: "Direct.me", domains: ["direct.me"] },
+  { label: "Stan Store", domains: ["stan.store"] },
+];
+
+function slotIsFilled(slot: { label: string; domains: string[] }, links: ProfileLink[]): boolean {
+  return links.some((l) => {
+    if (l.label.trim().toLowerCase() === slot.label.toLowerCase()) return true;
+    try {
+      const host = new URL(l.url).hostname.toLowerCase().replace(/^www\./, "");
+      return slot.domains.some((d) => host === d || host.endsWith(`.${d}`));
+    } catch {
+      return false;
+    }
+  });
+}
+
+function LinksTab({ bank, onError }: { bank: Bank; onError: (m: string) => void }) {
+  const queryClient = useQueryClient();
+  const [editing, setEditing] = useState<ProfileLink | null>(null);
+  // null = add form closed; "" = generic add; otherwise the slot label to
+  // pre-fill (the URL itself always starts blank — he types his own).
+  const [addingPrefill, setAddingPrefill] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<ProfileLink | null>(null);
+  const remove = useMutation({
+    mutationFn: async (id: number) => api.deleteProfileLink({ id }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["bank"] });
+      setConfirmDelete(null);
+    },
+    onError: (e) => onError(e.message),
+  });
+  const links = bank.profileLinks;
+  const unfilledSlots = LINK_SLOTS.filter((s) => !slotIsFilled(s, links));
+  return (
+    <div className="space-y-4">
+      <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <h2 className="font-semibold">Links</h2>
+        <p className="mt-1 text-sm text-[var(--dim)]">
+          Your public profiles — LinkedIn, GitHub, and Instagram are in.
+          Below them are blank slots for other places you might have a
+          profile — social, video, creator, dev, and business: tap one and
+          paste your own URL whenever you're ready.
+          These are public links, so agents receive the filled ones with the
+          rest of the bank and use them for the LinkedIn, website, and
+          portfolio fields on applications. They also ride along in your
+          Resume Card. Add, edit, or remove any of them here.
+        </p>
+      </div>
+
+      {links.length > 0 ? (
+        <ul className="divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
+          {links.map((l) => (
+            <li key={l.id} className="px-3 py-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">
+                    {l.label}
+                    {l.category && (
+                      <span className="ml-2 rounded-full bg-[var(--surface-alt)] px-2 py-0.5 align-middle font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--dim)]">
+                        {l.category}
+                      </span>
+                    )}
+                  </p>
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="break-all text-sm font-medium text-[var(--accent)] underline"
+                  >
+                    {l.url}
+                  </a>
+                  {l.note && <p className="mt-0.5 text-sm text-[var(--dim)]">{l.note}</p>}
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <button
+                    type="button"
+                    className="rounded border border-[var(--border)] px-2.5 py-1 text-sm"
+                    onClick={() => {
+                      setAddingPrefill(null);
+                      setEditing(l);
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded border border-[var(--border)] px-2.5 py-1 text-sm"
+                    onClick={() => setConfirmDelete(l)}
+                    aria-label={`Remove ${l.label}`}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+              {editing?.id === l.id && (
+                <div className="mt-3">
+                  <LinkForm initial={l} onDone={() => setEditing(null)} onError={onError} />
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-sm text-[var(--dim)]">
+          No links stored yet — add your first one below.
+        </p>
+      )}
+
+      {unfilledSlots.length > 0 && (
+        <section>
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+            More profiles — blank until you fill them in
+          </h3>
+          <ul className="mt-2 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--surface)]">
+            {unfilledSlots.map((slot) => (
+              <li key={slot.label} className="flex items-center justify-between gap-2 px-3 py-2.5">
+                <div>
+                  <p className="text-sm font-semibold">{slot.label}</p>
+                  <p className="text-sm text-[var(--dim)]">No link yet</p>
+                </div>
+                <button
+                  type="button"
+                  className="shrink-0 rounded border border-[var(--border)] px-2.5 py-1 text-sm"
+                  onClick={() => {
+                    setEditing(null);
+                    setAddingPrefill(slot.label);
+                  }}
+                  aria-label={`Add your ${slot.label} link`}
+                >
+                  Add yours
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {confirmDelete && (
+        <div className="rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--accent-soft)] p-4">
+          <p className="text-sm">
+            Remove <strong>{confirmDelete.label}</strong> ({confirmDelete.url}) from the
+            Links section? Agents will stop receiving it.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              disabled={remove.isPending}
+              onClick={() => remove.mutate(confirmDelete.id)}
+              className="rounded-[var(--radius)] bg-[var(--accent)] px-4 py-2 font-semibold text-white disabled:opacity-50"
+            >
+              {remove.isPending ? "Removing…" : "Yes, remove it"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(null)}
+              className="rounded border border-[var(--border)] bg-[var(--surface)] px-4 py-2"
+            >
+              Keep it
+            </button>
+          </div>
+        </div>
+      )}
+
+      {addingPrefill !== null ? (
+        <LinkForm
+          initial={null}
+          prefillLabel={addingPrefill}
+          onDone={() => setAddingPrefill(null)}
+          onError={onError}
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            setEditing(null);
+            setAddingPrefill("");
+          }}
+          className="w-full rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-medium"
+        >
+          + Add a link
+        </button>
+      )}
     </div>
   );
 }

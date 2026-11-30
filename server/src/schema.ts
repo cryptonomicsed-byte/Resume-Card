@@ -178,6 +178,21 @@ export const onboarding = sqliteTable("onboarding", {
     .$defaultFn(() => new Date()),
 });
 
+// His own public links: social profiles and portfolio.
+// These are PUBLIC profile URLs he chose to store (LinkedIn, GitHub,
+// Instagram) — not contact details and not secrets — so, unlike
+// phone/email/street address, they are part of the agent-facing data and
+// the Resume Card's Acting layer, and agents filling applications use them
+// for the LinkedIn / website / portfolio fields. Fully editable in the app.
+export const profileLinks = sqliteTable("profile_links", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  label: text("label").notNull(),
+  url: text("url").notNull().unique(),
+  category: text("category").notNull().default(""),
+  note: text("note").notNull().default(""),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 // Project Library: a link inventory mirrored from
 // resumejob/free-project-course — title, language, outbound link only.
 // No course content is copied into the app.

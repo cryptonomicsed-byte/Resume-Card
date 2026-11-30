@@ -19,6 +19,7 @@ import {
 RESUME_TEXT,
 SEED_ANSWERS,
 SEED_PROFILE,
+SEED_PROFILE_LINKS,
 SEED_PROJECT_LINKS,
 SEED_QUESTIONS,
 SEED_SECTIONS,
@@ -78,12 +79,43 @@ const contactShape = z.object({
   address: z.string(),
 });
 
+// His public links (LinkedIn, GitHub, Instagram, and any he adds later).
+// Public URLs — never gated behind contact sharing.
+const profileLinkShape = z.object({
+  id: z.number(),
+  label: z.string(),
+  url: z.string(),
+  category: z.string(),
+  note: z.string(),
+});
+
+type ProfileLinkRow = typeof schema.profileLinks.$inferSelect;
+
+function toProfileLinkShape(row: ProfileLinkRow): z.infer<typeof profileLinkShape> {
+  return {
+    id: row.id,
+    label: row.label,
+    url: row.url,
+    category: row.category,
+    note: row.note,
+  };
+}
+
+async function loadProfileLinks(ctx: Ctx): Promise<ProfileLinkRow[]> {
+  const db = ctx.db<typeof schema>();
+  return db
+    .select()
+    .from(schema.profileLinks)
+    .orderBy(asc(schema.profileLinks.sortOrder), asc(schema.profileLinks.id));
+}
+
 const exportShape = z.object({
   tier: z.string(),
   generatedAt: z.string(),
   name: z.string(),
   summary: z.string(),
   portfolioUrl: z.string(),
+  links: z.array(profileLinkShape),
   education: z.string(),
   contact: contactShape.nullable(),
   applicationFacts: z
@@ -440,6 +472,7 @@ async function buildCardData(ctx: Ctx): Promise<{
     .select()
     .from(schema.projectLinks)
     .orderBy(asc(schema.projectLinks.sortOrder), asc(schema.projectLinks.id));
+  const profileLinkRows = await loadProfileLinks(ctx);
 
   const onFile = (v: string) => (v.trim() !== "" ? "on file" : "not on file");
   const sectionsOf = (kind: string) =>
@@ -534,6 +567,16 @@ async function buildCardData(ctx: Ctx): Promise<{
       notes: ob.onboardingNotes,
       ssn: "never stored in this app or card",
     },
+    // His public links — social profiles, portfolio, his own site. These
+    // are public URLs he chose to store, NOT contact details, so they are
+    // quotable like the portfolio URL above; agents use them for the
+    // LinkedIn / website / portfolio fields on applications.
+    links: profileLinkRows.map((l) => ({
+      label: l.label,
+      url: l.url,
+      category: l.category,
+      note: l.note,
+    })),
     application_history: appRows.map((a) => ({
       employer: a.employer,
       role: a.role,
@@ -961,6 +1004,7 @@ async function buildExport(
     .select()
     .from(schema.resumeSections)
     .orderBy(asc(schema.resumeSections.sortOrder), asc(schema.resumeSections.id));
+  const linkRows = await loadProfileLinks(ctx);
 
   const shareContact =
     tier === "agent" && (await getSetting(ctx, "share_contact")) === "1";
@@ -1030,6 +1074,7 @@ async function buildExport(
     name: profile?.fullName ?? "",
     summary: profile?.summary ?? "",
     portfolioUrl: profile?.portfolioUrl ?? "",
+    links: linkRows.map(toProfileLinkShape),
     education: profile?.education ?? "",
     contact,
     applicationFacts:
@@ -1340,6 +1385,7 @@ async function buildAssistantContext(ctx: Ctx): Promise<string> {
     .select()
     .from(schema.projectLinks)
     .orderBy(asc(schema.projectLinks.sortOrder));
+  const profileLinkRows = await loadProfileLinks(ctx);
 
   const lines: string[] = [];
   lines.push("=== PROFILE / APPLICATION FACTS ===");
@@ -1380,6 +1426,15 @@ async function buildAssistantContext(ctx: Ctx): Promise<string> {
     for (const a of appRows) {
       lines.push(`${a.employer} — ${a.role} — status: ${a.status}`);
     }
+  }
+  if (profileLinkRows.length > 0) {
+    lines.push(
+      "",
+      "=== HIS LINKS (public profiles & sites — use for LinkedIn / website / portfolio fields) ===",
+      ...profileLinkRows.map(
+        (l) => `${l.label}: ${l.url}${l.category ? ` [${l.category}]` : ""}${l.note ? ` — ${l.note}` : ""}`,
+      ),
+    );
   }
   if (linkRows.length > 0) {
     lines.push(
@@ -1488,12 +1543,13 @@ const okResponse = z.object({ ok: z.literal(true) });
 export const Actions = {
   seedContent: defineAction({
     description:
-      "Imports Justin's real resume (profile, resume sections, full text), the questionnaire template, and the application facts he already locked — and, on later runs, backfills any NEW template questions (new assessment formats) and Project Library links by slug/URL without touching anything he has stored or edited. Idempotent.",
+      "Imports Justin's real resume (profile, resume sections, full text), the questionnaire template, and his stored answers (the application facts he locked plus his Traitify responses, exported 2026-11-29) — first run only, when the tables are empty — and, on later runs, backfills any NEW template questions (new assessment formats), Project Library links, and his own public profile links (LinkedIn, GitHub, Instagram) by slug/URL without touching anything he has stored or edited. Idempotent. Never seeds his e-signature or the assistant API key.",
     request: z.object({}),
     response: z.object({
       seeded: z.boolean(),
       addedQuestions: z.number(),
       addedProjects: z.number(),
+      addedLinks: z.number(),
     }),
     async handler(ctx) {
       const db = ctx.db<typeof schema>();
@@ -1579,16 +1635,65 @@ export const Actions = {
         addedProjects = missingLinks.length;
       }
 
+      // One-time cleanup (2026-11-29, his word): the first Links build
+      // seeded the HelixMain directory link, and he then asked for it to
+      // be left off entirely. Remove that exact seeded row once; the
+      // settings flag keeps this from ever deleting a link he adds
+      // himself later.
+      let removedSeedLink = false;
+      if ((await getSetting(ctx, "helixmain_seed_link_removed")) !== "1") {
+        const stray = await db
+          .select()
+          .from(schema.profileLinks)
+          .where(eq(schema.profileLinks.url, "https://helixmain.duckdns.org"))
+          .limit(1);
+        if (stray[0]) {
+          await db
+            .delete(schema.profileLinks)
+            .where(eq(schema.profileLinks.url, "https://helixmain.duckdns.org"));
+          removedSeedLink = true;
+        }
+        await setSetting(ctx, "helixmain_seed_link_removed", "1");
+      }
+
+      // His own public links: insert any seed link not stored yet (by URL).
+      // Runs on every seed call, so the existing bank gains the Links
+      // section without disturbing links he has added or edited himself.
+      const storedProfileLinks = await db.select().from(schema.profileLinks);
+      const storedProfileUrls = new Set(storedProfileLinks.map((l) => l.url));
+      const missingProfileLinks = SEED_PROFILE_LINKS.filter(
+        (l) => !storedProfileUrls.has(l.url),
+      );
+      let addedLinks = 0;
+      if (missingProfileLinks.length > 0) {
+        await db.insert(schema.profileLinks).values(
+          missingProfileLinks.map((l, i) => ({
+            label: l.label,
+            url: l.url,
+            category: l.category,
+            note: l.note,
+            sortOrder: storedProfileLinks.length + i,
+          })),
+        );
+        addedLinks = missingProfileLinks.length;
+      }
+
       await remintCardIfChanged(
         ctx,
         seeded
           ? "Initial import of resume + questionnaire"
-          : "Questionnaire / project library backfill",
+          : "Questionnaire / project library / links backfill",
       );
-      if (seeded || addedQuestions > 0 || addedProjects > 0) {
+      if (
+        seeded ||
+        addedQuestions > 0 ||
+        addedProjects > 0 ||
+        addedLinks > 0 ||
+        removedSeedLink
+      ) {
         ctx.invalidateQueries();
       }
-      return { seeded, addedQuestions, addedProjects };
+      return { seeded, addedQuestions, addedProjects, addedLinks };
     },
   }),
 
@@ -1607,6 +1712,7 @@ export const Actions = {
         }),
       ),
       resumeSections: z.array(sectionShape),
+      profileLinks: z.array(profileLinkShape),
       projectLinks: z.array(
         z.object({
           id: z.number(),
@@ -1684,6 +1790,7 @@ export const Actions = {
           updatedAt: a.updatedAt.toISOString(),
         })),
         resumeSections: sectionRows.map(toSectionShape),
+        profileLinks: (await loadProfileLinks(ctx)).map(toProfileLinkShape),
         projectLinks: (
           await db
             .select()
@@ -1767,6 +1874,109 @@ export const Actions = {
         await db.insert(schema.profile).values(values);
       }
       await remintCardIfChanged(ctx, "Profile / application facts edited");
+      ctx.invalidateQueries();
+      return { ok: true as const };
+    },
+  }),
+
+  addProfileLink: defineAction({
+    description:
+      "Adds one of Justin's public links (social profile, portfolio, his own site) to the Links section. Links are public URLs — they appear in the agent export and the Resume Card so agents can fill LinkedIn / website / portfolio fields. Rejects a URL that is already stored.",
+    request: z.object({
+      label: z.string().min(1).max(120),
+      url: z.string().min(1).max(500),
+      category: z.string().max(60).default(""),
+      note: z.string().max(500).default(""),
+    }),
+    response: z.object({ id: z.number() }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      const existing = await db
+        .select()
+        .from(schema.profileLinks)
+        .where(eq(schema.profileLinks.url, args.url))
+        .limit(1);
+      if (existing[0]) {
+        throw new Error("That URL is already in the Links section.");
+      }
+      const count = (await db.select().from(schema.profileLinks)).length;
+      const inserted = await db
+        .insert(schema.profileLinks)
+        .values({ ...args, sortOrder: count })
+        .returning({ id: schema.profileLinks.id });
+      const row = inserted[0];
+      if (!row) throw new Error("addProfileLink: insert returned no rows");
+      await remintCardIfChanged(ctx, `Link added: ${args.label} (${args.url})`);
+      ctx.invalidateQueries();
+      return { id: row.id };
+    },
+  }),
+
+  updateProfileLink: defineAction({
+    description:
+      "Edits one stored link in the Links section (label, URL, category, note). Rejects a URL already used by another link.",
+    request: z.object({
+      id: z.number().int().positive(),
+      label: z.string().min(1).max(120).optional(),
+      url: z.string().min(1).max(500).optional(),
+      category: z.string().max(60).optional(),
+      note: z.string().max(500).optional(),
+    }),
+    response: okResponse,
+    async handler(ctx, args): Promise<z.infer<typeof okResponse>> {
+      const db = ctx.db<typeof schema>();
+      const rows = await db
+        .select()
+        .from(schema.profileLinks)
+        .where(eq(schema.profileLinks.id, args.id))
+        .limit(1);
+      const row = rows[0];
+      if (!row) throw new Error("Link not found.");
+      if (args.url && args.url !== row.url) {
+        const clash = await db
+          .select()
+          .from(schema.profileLinks)
+          .where(eq(schema.profileLinks.url, args.url))
+          .limit(1);
+        if (clash[0]) {
+          throw new Error("That URL is already used by another link.");
+        }
+      }
+      const { id, ...fields } = args;
+      void id;
+      if (Object.keys(fields).length > 0) {
+        await db
+          .update(schema.profileLinks)
+          .set(fields)
+          .where(eq(schema.profileLinks.id, args.id));
+      }
+      await remintCardIfChanged(
+        ctx,
+        `Link edited: ${args.label ?? row.label} (${args.url ?? row.url})`,
+      );
+      ctx.invalidateQueries();
+      return { ok: true as const };
+    },
+  }),
+
+  deleteProfileLink: defineAction({
+    description: "Removes a link from the Links section.",
+    request: z.object({ id: z.number().int().positive() }),
+    response: okResponse,
+    async handler(ctx, args): Promise<z.infer<typeof okResponse>> {
+      const db = ctx.db<typeof schema>();
+      const rows = await db
+        .select()
+        .from(schema.profileLinks)
+        .where(eq(schema.profileLinks.id, args.id))
+        .limit(1);
+      const row = rows[0];
+      await db
+        .delete(schema.profileLinks)
+        .where(eq(schema.profileLinks.id, args.id));
+      if (row) {
+        await remintCardIfChanged(ctx, `Link removed: ${row.label} (${row.url})`);
+      }
       ctx.invalidateQueries();
       return { ok: true as const };
     },
@@ -1968,7 +2178,7 @@ export const Actions = {
 
   exportAnswerBank: defineAction({
     description:
-      "AGENT ENDPOINT: returns the answer bank as structured JSON at the requested access tier. 'public' = name, summary, skills, work history, education. 'agent' = public + projects, resume text, application facts, and all stored questionnaire answers. Phone/email/street address are included only when Justin has enabled contact sharing in settings. Every call is written to the access log.",
+      "AGENT ENDPOINT: returns the answer bank as structured JSON at the requested access tier. 'public' = name, summary, skills, work history, education. 'agent' = public + projects, resume text, application facts, and all stored questionnaire answers. Both tiers include his public links (LinkedIn, GitHub, Instagram, plus any he adds) in `links` — use them for LinkedIn / website / portfolio fields on applications. Phone/email/street address are included only when Justin has enabled contact sharing in settings. Every call is written to the access log.",
     request: z.object({
       tier: z.enum(["public", "agent"]).default("agent"),
     }),
@@ -1989,6 +2199,7 @@ export const Actions = {
       name: z.string(),
       summary: z.string(),
       portfolioUrl: z.string(),
+      links: z.array(profileLinkShape),
       contact: contactShape.nullable(),
       resumeText: z.string().nullable(),
       sections: z.array(sectionShape),
@@ -2000,6 +2211,7 @@ export const Actions = {
         name: full.name,
         summary: full.summary,
         portfolioUrl: full.portfolioUrl,
+        links: full.links,
         contact: full.contact,
         resumeText: full.resumeText,
         sections: [
@@ -2659,6 +2871,7 @@ Rules: Produce the complete tailored resume as plain text. Select, re-order, and
         acting = {
           identity: parsed.acting["identity"],
           application_facts: parsed.acting["application_facts"],
+          links: parsed.acting["links"],
           experience: parsed.acting["experience"],
           skills: parsed.acting["skills"],
           education_sections: parsed.acting["education_sections"],

@@ -842,8 +842,15 @@ export const SEED_QUESTIONS: SeedQuestion[] = [
   },
 ];
 
-// Factual pre-answers he locked on 2026-11-29. Keyed by question slug.
-// Stored answers only — no e-signature, no assistant API key.
+// Stored answers seeded on first run only (when the profile table is
+// empty — the seedContent handler inserts these solely on that first run,
+// never over anything already stored). The basics are the factual
+// pre-answers he locked on 2026-11-29; the Traitify entries are his own
+// stored responses, exported from the live bank on 2026-11-29
+// (answer-bank.json, 41 answers total) at his explicit request so a fresh
+// clone comes up filled in exactly like the live app. His e-signature and
+// the assistant API key are deliberately NOT part of the seed.
+// Keyed by question slug.
 export const SEED_ANSWERS: Record<string, string> = {
   "basics-full-name": "Justin Albino",
   "basics-email": "swibe.techgnosis@gmail.com",
@@ -860,7 +867,8 @@ export const SEED_ANSWERS: Record<string, string> = {
     "Answer No — unless the employer is in my job history: Applebee's, Subway, Hardee's, Hooters, Twin Peaks, Cheddar's Scratch Kitchen, or self-employed / Independent Developer. For those, answer Yes.",
   "basics-framing":
     "Restaurant & hospitality: specialist — 27 years in kitchens since age 15. AI / support roles: entry level, self-taught since 2024. Never use the word “expert.” Portfolio lists only job-relevant repos (about 169 public repos total), HelixMain ecosystem first.",
-  // Traitify Me / Not Me — his stored answers, all "me", in question order.
+  // His stored Traitify-style Me / Not Me responses (all 28 cards, in seed
+  // order) — his answers, given by him in the app, exported 2026-11-29.
   "traitify-1": "me",
   "traitify-2": "me",
   "traitify-3": "me",
@@ -890,6 +898,43 @@ export const SEED_ANSWERS: Record<string, string> = {
   "traitify-27": "me",
   "traitify-28": "me",
 };
+
+// His own public links, given by Justin on 2026-11-29 (LinkedIn renamed to
+// Justin Albino 2026-10-14; GitHub is also the profile's portfolio URL).
+// Seeded once by URL through the same idempotent backfill as the Project
+// Library; afterwards he edits them in the app and the seed never
+// overwrites his edits. No other accounts are added — only the links he
+// named. (He later asked for the HelixMain directory link to be left off
+// the Links section entirely; the Links tab instead shows blank,
+// fill-in-later slots for TikTok, YouTube, X, Facebook, and Threads, whose
+// URLs he will enter himself — nothing is pre-filled for those.)
+export type SeedProfileLink = {
+  label: string;
+  url: string;
+  category: string;
+  note: string;
+};
+
+export const SEED_PROFILE_LINKS: SeedProfileLink[] = [
+  {
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/binoelgua",
+    category: "Professional",
+    note: "His LinkedIn profile — use for the LinkedIn field on applications.",
+  },
+  {
+    label: "GitHub",
+    url: "https://github.com/cryptonomicsed-byte",
+    category: "Portfolio",
+    note: "His GitHub — also the portfolio URL on his profile and resume.",
+  },
+  {
+    label: "Instagram",
+    url: "https://www.instagram.com/thecryptologos",
+    category: "Social",
+    note: "His Instagram profile.",
+  },
+];
 
 // Project Library seed: a representative slice of resumejob/free-project-course
 // (https://github.com/resumejob/free-project-course), harvested 2026-11-29.

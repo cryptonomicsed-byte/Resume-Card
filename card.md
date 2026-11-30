@@ -1,12 +1,12 @@
 ---
 format: resume-card/0.1
 id: justin-albino-resume-card
-version: 30
-previous_hash: 070f39a6bc8596ed6254cbfa4850f01eee1d2de0f9dac2d29ea9924ed602192a
-hash: aa76d9bf1ae0deaacc8eef0176ccd93a52dd78c1a1576206bf7440ae8a8e2f1f
-acting_hash: 16e997571915046d516a515ca2ce8f07ad4e302b5d8675ead7c5030d3c8ee65b
+version: 32
+previous_hash: d5103fbdc129ac13a2e16fd69aeab73001f8d24c7b920a8194f72c95455548b5
+hash: 86f24d29e9a17c82e20830ed80a293f0d338ed13b93b4e3c3af4cccd0ad6a1dd
+acting_hash: 7bd49e864de55bdd8d29526524e4c2429ab9a0b314be1b10038f90f693af8590
 status: draft
-updated: 2026-11-29T20:45:18.548Z
+updated: 2026-11-30T00:33:31.217Z
 ---
 
 # Resume Card — Justin Albino
@@ -550,6 +550,26 @@ _Agents may quote and use everything in this layer._
     "notes": "",
     "ssn": "never stored in this app or card"
   },
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/binoelgua",
+      "category": "Professional",
+      "note": "His LinkedIn profile — use for the LinkedIn field on applications."
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/cryptonomicsed-byte",
+      "category": "Portfolio",
+      "note": "His GitHub — also the portfolio URL on his profile and resume."
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/thecryptologos",
+      "category": "Social",
+      "note": "His Instagram profile."
+    }
+  ],
   "application_history": [],
   "project_library": [
     {
@@ -910,3 +930,5 @@ _Agents may quote and use everything in this layer._
 - v28 · 2026-11-29T20:44:41.452Z · Answer stored: traitify-27
 - v29 · 2026-11-29T20:44:43.645Z · Answer stored: traitify-28
 - v30 · 2026-11-29T20:45:18.548Z · Questionnaire / project library backfill
+- v31 · 2026-11-30T00:30:52.605Z · Questionnaire / project library / links backfill
+- v32 · 2026-11-30T00:33:31.217Z · Questionnaire / project library / links backfill
