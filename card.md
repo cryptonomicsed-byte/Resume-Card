@@ -1,12 +1,12 @@
 ---
 format: resume-card/0.1
 id: justin-albino-resume-card
-version: 32
-previous_hash: d5103fbdc129ac13a2e16fd69aeab73001f8d24c7b920a8194f72c95455548b5
-hash: 86f24d29e9a17c82e20830ed80a293f0d338ed13b93b4e3c3af4cccd0ad6a1dd
-acting_hash: 7bd49e864de55bdd8d29526524e4c2429ab9a0b314be1b10038f90f693af8590
+version: 35
+previous_hash: 40848214a02aee49167af1454c4e797aea9be9147f0e3accdf19b7b5fc8041a0
+hash: 16acbd0a63340496f933668cca5c0be92c9deac2ad29594673f7402538c1283d
+acting_hash: 86a73654a4ac4596a45e1de3373edeb8d0ca62601d393b707eb14437d05d5e4f
 status: draft
-updated: 2026-11-30T00:33:31.217Z
+updated: 2026-11-30T23:57:08.442Z
 ---
 
 # Resume Card — Justin Albino
@@ -40,7 +40,7 @@ _Agents may quote and use everything in this layer._
     "employment_type": "Full-time",
     "minimum_pay": "$21/hr"
   },
-  "resume_text": "JUSTIN ALBINO\n1613 Columbia Arms Cir, Unit 144, Kissimmee, FL 34741 | (920) 242-7791 | swibe.techgnosis@gmail.com | github.com/cryptonomicsed-byte\n\nPROFESSIONAL SUMMARY\nOperations leader with 27 years in kitchen and hospitality operations since age 15, managing high-volume teams, P&L performance, and customer satisfaction. Self-taught in AI-assisted software development since 2024 (entry level), with 100+ public repositories spanning AI agent systems, automation tooling, and full-stack applications. Combines deep hands-on operational leadership with entry-level technical troubleshooting. Seeking a remote role in customer support, technical support, or AI operations.\nAuthorized to work in the United States. Available to start as soon as possible. Seeking full-time roles — $21/hr minimum.\n\nCORE COMPETENCIES\nCustomer Experience: 20+ years resolving issues for high-volume guest bases\nTechnical Troubleshooting: Debug across full stack: code, APIs, networks, devices\nTeam Leadership: Managed teams up to 30+; hired, trained, and promoted staff\nAI Tools & Automation: Daily driver of Claude Code, Gemini CLI; builds agent workflows\nProcess Improvement: Cut ticket times 18%, food waste 22%, labor conflicts 40%\nCommunication: Clear written and verbal communicator across phone, chat, and email\n\nTECHNICAL SKILLS\nLanguages: JavaScript, TypeScript, Python, Rust, Move, Julia\nAI / Automation: LLM integration, AI agent orchestration, workflow automation — Claude Code, Gemini CLI, DeepSeek, Ollama\nWeb & APIs: Node.js, React, Next.js, Express, REST APIs\nVoice: Nostr signaling, WebRTC, speech-to-text / text-to-speech call pipeline\nTools: Git/GitHub, Docker, MongoDB, PostgreSQL, Linux, Tailscale networking\n\nPROFESSIONAL EXPERIENCE\nIndependent Developer | AI Systems & Automation | Remote | Jan 2024 – Present\nSelf-taught software developer (entry level): direct AI agent workflows (Claude Code, Gemini CLI) to design, build, and ship software across 100+ public repositories as ongoing hands-on learning.\nBuilt OSOVM, a deterministic simulation virtual machine (Julia) with cross-device ARM/x86 continuous-integration verification.\nBuilt omokoda-agent, a Rust-based AI agent framework, and Vantage, a Python AI business platform with a live business directory and browser-based voice calling.\nShipped agent-phone, an open-source Nostr voice-signaling system (Python), and minipae, a portable memory bus for AI agents.\nDeveloped CoreDNA brand-intelligence extraction, multi-agent development environments, and AI-driven content generation tools (TypeScript).\nBuilt the agent-voice call path: Nostr signaling → WebRTC → speech-to-text → LLM → text-to-speech, verified working end-to-end in the browser.\nBuilt the HelixMain DNA Foundry: a business's website and assets → versioned Business DNA profile card → agent config, with a DeepSeek writer and tiered change detection.\nBuilt the Vantage onboarding flow: business card → directory page → browser 'Call now' button with dual QR codes (talk + review); scripted with helix-onboard.sh and build-from-cards.sh.\nBuilt a video pipeline: script → AI illustrative clips → TTS narration → ffmpeg stitch with burned-in titles and captions (77-second vertical video).\n\nCook | Cheddar's Scratch Kitchen | Kissimmee, FL | Mar 2025 – Present\nCook | Cheddar's Scratch Kitchen | Columbus, GA | May 2023 – Feb 2025\n\nRed Hat (Line Lead) | Twin Peaks | Columbus, GA | Sep 2019 – Apr 2023\nDirected back-of-house operations for a high-volume sports lodge, managing 20+ staff across multiple stations.\nReduced food waste 22% via inventory forecasting, improving margins 4 percentage points.\nCut ticket times 18% during rush periods through standardized prep and plating protocols.\nMaintained 100% health-inspection compliance over 4 years.\n\nLine Lead / Kitchen Supervisor | Hooters | Kissimmee, FL | Jun 2014 – Aug 2019\nSupervised a 15-person kitchen team in a high-energy, high-turnover environment.\nManaged scheduling, prep coordination, and real-time quality control during $40K+ daily revenue shifts.\nReduced labor cost overruns with a cross-training program that increased shift flexibility 30%.\n\nRestaurant Manager | Hardee's | Kissimmee, FL | Jul 2010 – May 2014\nOwned full P&L for a franchise location generating $1.2M+ in annual revenue.\nManaged 25+ employees; held monthly turnover under 15% in a 40%+ turnover industry.\nDrove 12% same-store sales growth year-over-year; earned Manager of the Quarter 3 times.\n\nAssistant Manager | Subway | Kissimmee, FL | Mar 2008 – Jun 2010\nSupported the GM across a dual-location franchise territory: inventory, vendors, cash reconciliation.\nImplemented a digital scheduling system that reduced labor conflicts 40%; trained 4 new hires to full productivity within two weeks.\n\nCook / Kitchen Lead | Applebee's | Kissimmee, FL | Mar 2001 – Feb 2008\nProgressed from line cook to kitchen lead over 7 years; led 8-person closing teams and maintained quality standards.\n\nEDUCATION\nGateway High School — Kissimmee, FL | High School Diploma, June 2003\n\nGITHUB PORTFOLIO\ngithub.com/cryptonomicsed-byte — 100+ public repositories. Selected projects:\nhelixmain — HelixMain AI services company — versioned Business DNA card system (github.com/cryptonomicsed-byte/helixmain)\ncard-protocol — business-card/0.1 spec, the card standard behind HelixMain (github.com/cryptonomicsed-byte/card-protocol)\nagent-voice — browser voice-calling stack: Nostr → WebRTC → STT → LLM → TTS (github.com/cryptonomicsed-byte/agent-voice)\nCoreDNA — brand-intelligence extraction toolkit (TypeScript) (github.com/cryptonomicsed-byte/CoreDNA)\nVantage — AI business platform with live directory and voice calling (Python) (github.com/cryptonomicsed-byte/Vantage)\nOSOVM — deterministic simulation VM with cross-device CI (Julia) (github.com/cryptonomicsed-byte/OSOVM)\nomokoda-agent — AI agent framework (Rust) (github.com/cryptonomicsed-byte/omokoda-agent)\nminipae — portable memory bus for AI agents (Python) (github.com/cryptonomicsed-byte/minipae)\nSwarmide2 — multi-agent AI development environment (TypeScript) (github.com/cryptonomicsed-byte/Swarmide2)\nNpc-forge — AI-driven procedural character engine (TypeScript) (github.com/cryptonomicsed-byte/Npc-forge)\nagent-phone — open-source Nostr voice-signaling system (Python) (github.com/cryptonomicsed-byte/agent-phone)",
+  "resume_text": "JUSTIN ALBINO\n1613 Columbia Arms Cir, Unit 144, Kissimmee, FL 34741 | (920) 242-7791 | swibe.techgnosis@gmail.com | github.com/cryptonomicsed-byte\n\nPROFESSIONAL SUMMARY\nOperations leader with 27 years in kitchen and hospitality operations since age 15, managing high-volume teams, P&L performance, and customer satisfaction. Self-taught in AI-assisted software development since 2024 (entry level), with 100+ public repositories spanning AI agent systems, automation tooling, and full-stack applications. Combines deep hands-on operational leadership with entry-level technical troubleshooting. Seeking a remote role in customer support, technical support, or AI operations.\nAuthorized to work in the United States. Available to start as soon as possible. Seeking full-time roles — $21/hr minimum.\n\nCORE COMPETENCIES\nCustomer Experience: 20+ years resolving issues for high-volume guest bases\nTechnical Troubleshooting: Debug across full stack: code, APIs, networks, devices\nTeam Leadership: Managed teams up to 30+; hired, trained, and promoted staff\nAI Tools & Automation: Daily driver of Claude Code, Gemini CLI; builds agent workflows\nProcess Improvement: Cut ticket times 18%, food waste 22%, labor conflicts 40%\nCommunication: Clear written and verbal communicator across phone, chat, and email\n\nTECHNICAL SKILLS\nLanguages: JavaScript, TypeScript, Python, Rust, Move, Julia\nAI / Automation: LLM integration, AI agent orchestration, workflow automation — Claude Code, Gemini CLI, DeepSeek, Ollama\nWeb & APIs: Node.js, React, Next.js, Express, REST APIs\nVoice: Nostr signaling, WebRTC, speech-to-text / text-to-speech call pipeline\nTools: Git/GitHub, Docker, MongoDB, PostgreSQL, Linux, Tailscale networking\n\nPROFESSIONAL EXPERIENCE\nIndependent Developer | AI Systems & Automation | Remote | Jan 2024 – Present\nSelf-taught software developer (entry level): direct AI agent workflows (Claude Code, Gemini CLI) to design, build, and ship software across 100+ public repositories as ongoing hands-on learning.\nBuilt OSOVM, a deterministic simulation virtual machine (Julia) with cross-device ARM/x86 continuous-integration verification.\nBuilt omokoda-agent, a Rust-based AI agent framework, and Vantage, a Python AI business platform with a live business directory and browser-based voice calling.\nShipped agent-phone, an open-source Nostr voice-signaling system (Python), and minipae, a portable memory bus for AI agents.\nDeveloped CoreDNA brand-intelligence extraction, multi-agent development environments, and AI-driven content generation tools (TypeScript).\nBuilt the agent-voice call path: Nostr signaling → WebRTC → speech-to-text → LLM → text-to-speech, verified working end-to-end in the browser.\nBuilt the HelixMain DNA Foundry: a business's website and assets → versioned Business DNA profile card → agent config, with a DeepSeek writer and tiered change detection.\nBuilt the Vantage onboarding flow: business card → directory page → browser 'Call now' button with dual QR codes (talk + review); scripted with helix-onboard.sh and build-from-cards.sh.\nBuilt a video pipeline: script → AI illustrative clips → TTS narration → ffmpeg stitch with burned-in titles and captions (77-second vertical video).\n\nCook | Cheddar's Scratch Kitchen | Kissimmee, FL | Mar 2025 – Nov 16, 2026\nCook | Cheddar's Scratch Kitchen | Columbus, GA | May 2023 – Feb 2025\n\nRed Hat (Line Lead) | Twin Peaks | Columbus, GA | Sep 2019 – Apr 2023\nDirected back-of-house operations for a high-volume sports lodge, managing 20+ staff across multiple stations.\nReduced food waste 22% via inventory forecasting, improving margins 4 percentage points.\nCut ticket times 18% during rush periods through standardized prep and plating protocols.\nMaintained 100% health-inspection compliance over 4 years.\n\nLine Lead / Kitchen Supervisor | Hooters | Kissimmee, FL | Jun 2014 – Aug 2019\nSupervised a 15-person kitchen team in a high-energy, high-turnover environment.\nManaged scheduling, prep coordination, and real-time quality control during $40K+ daily revenue shifts.\nReduced labor cost overruns with a cross-training program that increased shift flexibility 30%.\n\nRestaurant Manager | Hardee's | Kissimmee, FL | Jul 2010 – May 2014\nOwned full P&L for a franchise location generating $1.2M+ in annual revenue.\nManaged 25+ employees; held monthly turnover under 15% in a 40%+ turnover industry.\nDrove 12% same-store sales growth year-over-year; earned Manager of the Quarter 3 times.\n\nAssistant Manager | Subway | Kissimmee, FL | Mar 2008 – Jun 2010\nSupported the GM across a dual-location franchise territory: inventory, vendors, cash reconciliation.\nImplemented a digital scheduling system that reduced labor conflicts 40%; trained 4 new hires to full productivity within two weeks.\n\nCook / Kitchen Lead | Applebee's | Kissimmee, FL | Mar 2001 – Feb 2008\nProgressed from line cook to kitchen lead over 7 years; led 8-person closing teams and maintained quality standards.\n\nEDUCATION\nGateway High School — Kissimmee, FL | High School Diploma, June 2003\n\nGITHUB PORTFOLIO\ngithub.com/cryptonomicsed-byte — 100+ public repositories. Selected projects:\nhelixmain — HelixMain AI services company — versioned Business DNA card system (github.com/cryptonomicsed-byte/helixmain)\ncard-protocol — business-card/0.1 spec, the card standard behind HelixMain (github.com/cryptonomicsed-byte/card-protocol)\nagent-voice — browser voice-calling stack: Nostr → WebRTC → STT → LLM → TTS (github.com/cryptonomicsed-byte/agent-voice)\nCoreDNA — brand-intelligence extraction toolkit (TypeScript) (github.com/cryptonomicsed-byte/CoreDNA)\nVantage — AI business platform with live directory and voice calling (Python) (github.com/cryptonomicsed-byte/Vantage)\nOSOVM — deterministic simulation VM with cross-device CI (Julia) (github.com/cryptonomicsed-byte/OSOVM)\nomokoda-agent — AI agent framework (Rust) (github.com/cryptonomicsed-byte/omokoda-agent)\nminipae — portable memory bus for AI agents (Python) (github.com/cryptonomicsed-byte/minipae)\nSwarmide2 — multi-agent AI development environment (TypeScript) (github.com/cryptonomicsed-byte/Swarmide2)\nNpc-forge — AI-driven procedural character engine (TypeScript) (github.com/cryptonomicsed-byte/Npc-forge)\nagent-phone — open-source Nostr voice-signaling system (Python) (github.com/cryptonomicsed-byte/agent-phone)",
   "experience": [
     {
       "title": "Independent Developer — AI Systems & Automation",
@@ -54,7 +54,7 @@ _Agents may quote and use everything in this layer._
       "title": "Cook",
       "org": "Cheddar's Scratch Kitchen",
       "location": "Kissimmee, FL",
-      "period": "Mar 2025 – Present",
+      "period": "Mar 2025 – Nov 16, 2026",
       "body": "",
       "link": ""
     },
@@ -512,14 +512,231 @@ _Agents may quote and use everything in this layer._
       "question": "Precise",
       "dimension": "Conscientiousness",
       "answer": "me"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you legally authorized to work in the United States?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Will you need employer sponsorship now or in the future?",
+      "dimension": null,
+      "answer": "No"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "What is your availability by day and night, by day and shift, and when could you start?",
+      "dimension": null,
+      "answer": "Open availability, day and night, weekdays and weekends. Start as soon as possible."
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Can you work very early shifts, including 5 AM?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "What lifting requirements can you meet?",
+      "dimension": null,
+      "answer": "No limit"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Can you stand for the duration of a full shift?",
+      "dimension": null,
+      "answer": "No limit"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Do you have reliable transportation to work?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Which weekends and weekend shifts can you work?",
+      "dimension": null,
+      "answer": "Weekends and weekdays, covered by open availability."
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "May an employer contact Cheddar's, your current employer?",
+      "dimension": null,
+      "answer": "Yes, but I am no longer employed there."
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you willing to consent to a background check if an application requires one?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "May an employer send you text messages about your application?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you 18 or older?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Do you have a valid driver's license?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Have you ever been convicted of a felony?",
+      "dimension": null,
+      "answer": "No"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Would you take a drug test if asked?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you willing to work overtime?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you willing to work holidays?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you currently employed?",
+      "dimension": null,
+      "answer": "No — I left Cheddar's two weeks ago, on November 16, 2026."
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Have you ever been fired or asked to resign?",
+      "dimension": null,
+      "answer": "No"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you willing to relocate?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Who is your emergency contact (name, relationship, phone)?",
+      "dimension": null,
+      "answer": "Rosemary Albino, mother, (920) 645-1712"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "What languages do you speak?",
+      "dimension": null,
+      "answer": "English"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "What is your reason for leaving your last job at Cheddar's?",
+      "dimension": null,
+      "answer": "Relocated"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Do you have reliable internet for remote work?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you willing to travel for work?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you willing to take a physical exam if asked?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Are you able to work on-call?",
+      "dimension": null,
+      "answer": "Yes"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "What is your typing speed?",
+      "dimension": null,
+      "answer": "About 60 words per minute"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Have you ever worked under another name?",
+      "dimension": null,
+      "answer": "No"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Professional references",
+      "dimension": null,
+      "answer": "N/A"
+    },
+    {
+      "format_section": "basics",
+      "format": "Your stored facts — the answers applications ask every time",
+      "question": "Supervisor name for each past job",
+      "dimension": null,
+      "answer": "N/A"
     }
   ],
   "answer_rule": "Answer application and questionnaire questions ONLY from the stored answers above. If no stored answer covers a question, leave it blank and flag it for Justin — never guess or invent.",
   "onboarding": {
     "emergency_contact": {
-      "name": "",
-      "relationship": "",
-      "phone": "not on file"
+      "name": "Rosemary Albino",
+      "relationship": "Mother",
+      "phone": "on file"
     },
     "references": [
       {
@@ -737,7 +954,38 @@ _Agents may quote and use everything in this layer._
         "Highest education",
         "Do you hold a food safety certificate?",
         "“Have you worked at this employer before?” — your standing rule",
-        "How your experience is framed on applications"
+        "How your experience is framed on applications",
+        "Are you legally authorized to work in the United States?",
+        "Will you need employer sponsorship now or in the future?",
+        "What is your availability by day and night, by day and shift, and when could you start?",
+        "Can you work very early shifts, including 5 AM?",
+        "What lifting requirements can you meet?",
+        "Can you stand for the duration of a full shift?",
+        "Do you have reliable transportation to work?",
+        "Which weekends and weekend shifts can you work?",
+        "May an employer contact Cheddar's, your current employer?",
+        "Are you willing to consent to a background check if an application requires one?",
+        "May an employer send you text messages about your application?",
+        "Are you 18 or older?",
+        "Do you have a valid driver's license?",
+        "Have you ever been convicted of a felony?",
+        "Would you take a drug test if asked?",
+        "Are you willing to work overtime?",
+        "Are you willing to work holidays?",
+        "Are you currently employed?",
+        "Have you ever been fired or asked to resign?",
+        "Are you willing to relocate?",
+        "Who is your emergency contact (name, relationship, phone)?",
+        "What languages do you speak?",
+        "What is your reason for leaving your last job at Cheddar's?",
+        "Do you have reliable internet for remote work?",
+        "Are you willing to travel for work?",
+        "Are you willing to take a physical exam if asked?",
+        "Are you able to work on-call?",
+        "What is your typing speed?",
+        "Have you ever worked under another name?",
+        "Professional references",
+        "Supervisor name for each past job"
       ]
     },
     {
@@ -932,3 +1180,6 @@ _Agents may quote and use everything in this layer._
 - v30 · 2026-11-29T20:45:18.548Z · Questionnaire / project library backfill
 - v31 · 2026-11-30T00:30:52.605Z · Questionnaire / project library / links backfill
 - v32 · 2026-11-30T00:33:31.217Z · Questionnaire / project library / links backfill
+- v33 · 2026-11-30T23:52:23.036Z · Questionnaire / project library / links backfill
+- v34 · 2026-11-30T23:55:30.972Z · Questionnaire / project library / links backfill
+- v35 · 2026-11-30T23:57:08.442Z · Questionnaire / project library / links backfill
